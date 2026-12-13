@@ -5,12 +5,9 @@ from blazefunction import blaze_pizza_survey
 from pandafunction import panda_survey
 from wingstopfunction import wingstop_survey
 from rubiosfunction import rubios_survey
-from gmailcoupongetter import  PEcoupondeleter, PEcoupongetter, wingstopcoupongetter, wingstopcoupondeleter, blazecoupongetter, blazecoupondeleter, count_panda_coupons, count_wingstop_coupons, count_blaze_coupons, rubiosemailfunction, count_rubios_coupons, rubioscoupondeleter, usedcoupon
+from gmailcoupongetter import  db, PEcoupondeleter, PEcoupongetter, wingstopcoupongetter, wingstopcoupondeleter, blazecoupongetter, blazecoupondeleter, count_panda_coupons, count_wingstop_coupons, count_blaze_coupons, rubiosemailfunction, count_rubios_coupons, rubioscoupondeleter, usedcoupon
 from datetime import datetime
 import pytz
-import firebase_admin
-import pyrebase
-from firebase_admin import credentials, db
 import os
 from dotenv import load_dotenv
 from threading import Thread
@@ -26,21 +23,6 @@ if os.path.exists(dotenv_path):
     load_dotenv(dotenv_path=dotenv_path)
 else:
     load_dotenv()
-
-config = {
-    "apiKey": os.getenv("API_KEY"),
-    "authDomain": os.getenv("AUTH_DOMAIN"),
-    "databaseURL": os.getenv("DATABASE_URL"),
-    "projectId": os.getenv("PROJECT_ID"),
-    "storageBucket": os.getenv("STORAGE_BUCKET"),
-    "messagingSenderId": os.getenv("MESSAGING_SENDER_ID"),
-    "appId": os.getenv("APP_ID"),
-    "measurementId": os.getenv("MEASUREMENT_ID")
-}
-
-firebase = pyrebase.initialize_app(config)
-
-db= firebase.database()
 
 def create_app():
     app = Flask(__name__, static_folder='wfffrontend/dist', static_url_path='')

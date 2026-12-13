@@ -8,9 +8,7 @@ from wingstopcouponparser import wingstopemailparse
 from pandacouponparser import pandamailparse
 from blazecouponparser import blazeemailparse
 from rubiosfunction import rubios_survey
-import firebase_admin
 import pyrebase
-from firebase_admin import credentials, db
 import os
 from dotenv import load_dotenv
 
